@@ -1,0 +1,111 @@
+@font-face {
+  font-family: Golos;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/golos-800.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0400-04FF;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f6f0e4;
+  --cell: #fffaf3;
+  --red: #d83a32;
+  --cream: #fff6ef;
+  --line: #f0d2c6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--red);
+}
+
+body {
+  padding:
+    max(0.7rem, env(safe-area-inset-top))
+    max(0.7rem, env(safe-area-inset-right))
+    max(0.9rem, env(safe-area-inset-bottom))
+    max(0.7rem, env(safe-area-inset-left));
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.8rem, 1fr));
+  gap: 0.7rem;
+  width: min(68rem, 100%);
+  margin: 0 auto;
+}
+
+.letter {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 2px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--cell);
+  color: var(--red);
+  min-height: 7.6rem;
+  padding: 0.85rem 0.25rem 0.7rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: Golos, "Arial Rounded MT Bold", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.letter .up {
+  font-size: clamp(3.5rem, 10vw, 4.8rem);
+  line-height: 0.8;
+}
+
+.letter .lo {
+  font-size: clamp(2.85rem, 8vw, 3.85rem);
+  line-height: 0.8;
+}
+
+.letter:active,
+.letter[aria-pressed="true"] {
+  background: var(--red);
+  color: var(--cream);
+  border-color: var(--red);
+}
+
+.letter:focus {
+  outline: none;
+}
+
+.letter:focus-visible {
+  outline: 3px solid #8d241e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .letter {
+    min-height: 8.4rem;
+  }
+}
+
+@media (min-width: 980px) {
+  .board {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
