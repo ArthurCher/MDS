@@ -46,7 +46,7 @@ function warmCache() {
   if (warmed) return;
   warmed = true;
   for (const letter of LETTERS) {
-    const clip = new Audio(`audio/${letter.id}.mp3`);
+    const clip = new Audio(`audio/${letter.id}.mp3?v=3`);
     clip.preload = "auto";
   }
   if (navigator.wakeLock) {
@@ -55,7 +55,7 @@ function warmCache() {
 }
 
 function play(letter, button) {
-  const url = new URL(`audio/${letter.id}.mp3`, window.location.href).href;
+  const url = new URL(`audio/${letter.id}.mp3?v=3`, window.location.href).href;
   if (player.src !== url) player.src = url;
   player.currentTime = 0;
   const pending = player.play();

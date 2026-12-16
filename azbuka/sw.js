@@ -1,4 +1,4 @@
-const CACHE = "zvuki-v2";
+const CACHE = "zvuki-v3";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
