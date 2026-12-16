@@ -1,0 +1,371 @@
+@font-face {
+  font-family: Nunito;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/nunito-700-cyr.woff2") format("woff2");
+  unicode-range: U+0400-04FF;
+}
+
+@font-face {
+  font-family: Nunito;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/nunito-700-lat.woff2") format("woff2");
+  unicode-range: U+0000-00FF;
+}
+
+@font-face {
+  font-family: Nunito;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/nunito-800-cyr.woff2") format("woff2");
+  unicode-range: U+0400-04FF;
+}
+
+@font-face {
+  font-family: Nunito;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/nunito-800-lat.woff2") format("woff2");
+  unicode-range: U+0000-00FF;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f4efe6;
+  --ink: #2a2118;
+  --muted: #6d6256;
+  --card: #fffdf8;
+  --line: rgba(42, 33, 24, 0.1);
+  --vowel: #c5363a;
+  --consonant: #1d5bb8;
+  --sign: #2f7a45;
+  --shadow: 0 1px 0 rgba(42, 33, 24, 0.04);
+  font-family: Nunito, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  padding:
+    max(0.85rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.top p {
+  margin: 0.2rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(var(--paper) 78%, rgba(244, 239, 230, 0));
+  padding-bottom: 0.35rem;
+}
+
+.stage-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 1.6rem;
+  min-height: 11.5rem;
+  padding: 1rem 1.1rem 1.15rem;
+  text-align: center;
+}
+
+.prompt {
+  margin: 1.3rem 0;
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.pair {
+  margin: 0;
+  font-size: clamp(4.4rem, 16vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.pair span + span {
+  margin-left: 0.18em;
+}
+
+.sound-label {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.sound {
+  margin: 0;
+  font-size: clamp(2.6rem, 8vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hint {
+  margin: 0.35rem auto 0;
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.again {
+  margin-top: 0.85rem;
+  width: min(100%, 18rem);
+  min-height: 3.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fffdf8;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.again:active {
+  transform: scale(0.98);
+}
+
+.stage-card.vowel .pair,
+.stage-card.vowel .sound {
+  color: var(--vowel);
+}
+
+.stage-card.consonant .pair,
+.stage-card.consonant .sound {
+  color: var(--consonant);
+}
+
+.stage-card.sign .pair,
+.stage-card.sign .sound {
+  color: var(--sign);
+}
+
+.stage-card.is-playing .sound {
+  animation: speak 0.7s ease-in-out infinite;
+}
+
+@keyframes speak {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.7rem, 1fr));
+  gap: 0.5rem;
+}
+
+.letter {
+  min-height: 4.7rem;
+  border: 1.5px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--card);
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.45rem 0.2rem 0.6rem;
+  cursor: pointer;
+}
+
+.letter .up {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.letter .lo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.letter.vowel .up,
+.letter.vowel .lo {
+  color: var(--vowel);
+}
+
+.letter.consonant .up,
+.letter.consonant .lo {
+  color: var(--consonant);
+}
+
+.letter.sign .up,
+.letter.sign .lo {
+  color: var(--sign);
+}
+
+.letter[aria-pressed="true"] {
+  border-color: transparent;
+}
+
+.letter[aria-pressed="true"] .up,
+.letter[aria-pressed="true"] .lo {
+  color: #fffdf8;
+}
+
+.letter.vowel[aria-pressed="true"] {
+  background: var(--vowel);
+}
+
+.letter.consonant[aria-pressed="true"] {
+  background: var(--consonant);
+}
+
+.letter.sign[aria-pressed="true"] {
+  background: var(--sign);
+}
+
+.letter:active {
+  transform: scale(0.97);
+}
+
+.letter:focus-visible,
+.again:focus-visible,
+.adults summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.1rem;
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.35rem;
+  border-radius: 99px;
+  transform: translateY(0.05rem);
+}
+
+.legend-vowel::before {
+  background: var(--vowel);
+}
+
+.legend-consonant::before {
+  background: var(--consonant);
+}
+
+.legend-sign::before {
+  background: var(--sign);
+}
+
+.adults {
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.adults summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.adults p {
+  margin: 0.6rem 0 0;
+  max-width: 40rem;
+}
+
+@media (min-width: 980px) {
+  body {
+    padding-top: 1.25rem;
+  }
+
+  .layout {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .stage {
+    position: sticky;
+    top: 1rem;
+    background: none;
+    padding: 0;
+  }
+
+  .stage-card {
+    min-height: 22rem;
+    padding: 1.4rem 1.2rem 1.5rem;
+  }
+
+  .board {
+    grid-template-columns: repeat(auto-fill, minmax(5.3rem, 1fr));
+    gap: 0.6rem;
+  }
+
+  .letter {
+    min-height: 5.2rem;
+  }
+
+  .letter .up {
+    font-size: 2.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-card.is-playing .sound {
+    animation: none;
+  }
+}
