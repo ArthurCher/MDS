@@ -1,0 +1,19 @@
+{
+  "name": "threads-daily",
+  "private": true,
+  "type": "module",
+  "description": "Publishes one post a day from the MDS Google Doc to Threads.",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "tsx --test bot/lib/publish.test.ts",
+    "dev": "agent-sdk dev"
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.8.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "6.0.3"
+  }
+}
