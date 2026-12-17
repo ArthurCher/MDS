@@ -1,22 +1,33 @@
 # reels-to-shorts
 
-Публикует новые Reels вашего профессионального Instagram на ваш YouTube как публичные Shorts.
+Публикует ваши видео из Instagram на YouTube. Очередь начинается с https://www.instagram.com/p/DeG-HiyBBO1/ включительно, затем идут более новые видео. За запуск не больше 5. Уже залитые записаны в `data/posted.json`.
 
-Расписание: каждый день в 09:00 по Макасару (01:00 UTC). За один день загружается не больше 5 роликов. Первый успешный запуск только запоминает уже существующие Reels и ничего не заливает.
+Cursor Automation из этого сеанса не создаётся. Её нужно сохранить в [Automations](https://cursor.com/automations/new):
+
+- Триггер: по расписанию, cron `0 1 * * *` (09:00 по Макасару).
+- Репозиторий: `ArthurCher/MDS`.
+- Секреты окружения уже должны называться `IG_ACCESS_TOKEN` и `YOUTUBE_OAUTH_TOKEN_JSON`.
+- Промпт:
+
+```text
+Запусти node reels-to-shorts/scripts/publish-due.mjs
+Не печатай секреты. Если изменился только reels-to-shorts/data/posted.json, закоммить и запушь этот файл.
+Если скрипт завершился с ошибкой, ничего не коммить и перескажи error и detail.
+```
 
 ## Что нужно заранее
 
 Секреты задаются в окружении агента, не в git и не в чате.
 
-Instagram, только ваш профессиональный аккаунт, привязанный к странице Facebook:
+Instagram, только ваш профессиональный аккаунт:
 
-- `IG_USER_ID` — числовой id этого аккаунта Instagram.
-- `IG_ACCESS_TOKEN` — долгоживущий токен, который читает `GET /{IG_USER_ID}/media`.
-- `IG_GRAPH_HOST` — `graph.facebook.com` (по умолчанию) или `graph.instagram.com`.
+- `IG_ACCESS_TOKEN` — долгоживущий токен с правами `instagram_basic`, `pages_show_list`, `pages_read_engagement`.
+- `IG_USER_ID` — необязателен: скрипт берёт id из страниц Facebook, если аккаунт один.
+- Токен Meta живёт около 60 дней и сам не обновляется.
 
-Права для входа через Facebook: `instagram_basic`, `pages_show_list`, `pages_read_engagement`. Токен Meta живёт около 60 дней, агент его сам не обновляет.
+YouTube, только ваш канал. Секрет `YOUTUBE_OAUTH_TOKEN_JSON` со scope `https://www.googleapis.com/auth/youtube.upload`. Текущий `GOOGLE_OAUTH_TOKEN_JSON` для этого не подходит: у него только Search Console.
 
-YouTube, только ваш канал:
+Либо три отдельные переменные:
 
 - В Google Cloud включите YouTube Data API v3.
 - Создайте OAuth-клиент и добавьте redirect URI `http://127.0.0.1:53682/callback`.
@@ -31,9 +42,10 @@ YOUTUBE_CLIENT_ID="..." YOUTUBE_CLIENT_SECRET="..." node scripts/youtube-oauth.m
 
 ## Ограничения
 
-- Чужие Reels не читаются и не скачиваются.
-- Если в ролике лицензионное аудио, Instagram не отдаёт файл. Такой Reel пропускается с причиной `media_url_missing`.
-- Смотрятся 25 последних медиа. Ролик длиннее 3 минут YouTube не пометит как Shorts.
+- Чужие посты не читаются и не скачиваются.
+- Фото и карусели пропускаются с причиной `not_a_video`. `#Shorts` добавляется только к Reels.
+- Если в ролике лицензионное аудио, Instagram не отдаёт файл. Причина: `media_url_missing`.
+- Ищется якорь среди 500 последних медиа. Видео длиннее 3 минут YouTube не пометит как Shorts.
 - На стандартной квоте YouTube одна загрузка стоит 1600 единиц из 10000 в сутки.
 
 ## Проверка

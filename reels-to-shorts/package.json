@@ -5,7 +5,8 @@
   "description": "Publish the owner's Instagram Reels to YouTube Shorts once a day.",
   "scripts": {
     "check": "tsc --noEmit",
-    "dev": "agent-sdk dev"
+    "dev": "agent-sdk dev",
+    "publish-due": "node scripts/publish-due.mjs"
   },
   "dependencies": {
     "@grok/agent-sdk": "^0.8.0",

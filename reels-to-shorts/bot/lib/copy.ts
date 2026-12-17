@@ -18,6 +18,7 @@ export function shapeCopy(
   rawDescription: string,
   permalink: string,
   igMediaId: string,
+  asShort = true,
 ): ShapedCopy | CopyFailure {
   const title = rawTitle.replace(/\s+/g, " ").trim()
   if (title.length === 0) {
@@ -33,7 +34,7 @@ export function shapeCopy(
 
   let youtubeTitle = title
   let description = rawDescription.replace(/\r\n/g, "\n").trim()
-  if (!/#shorts\b/i.test(youtubeTitle)) {
+  if (asShort && !/#shorts\b/i.test(youtubeTitle)) {
     const withShorts = `${youtubeTitle} #Shorts`
     if (withShorts.length <= TITLE_MAX) youtubeTitle = withShorts
     else if (!/#shorts\b/i.test(description)) description = description ? `#Shorts\n${description}` : "#Shorts"

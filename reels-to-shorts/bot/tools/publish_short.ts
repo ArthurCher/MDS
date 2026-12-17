@@ -101,9 +101,6 @@ export default defineTool({
         alreadyPosted: true,
       }
     }
-    if (existing?.state === "baseline") {
-      return { ok: false, error: "baseline_ignored", detail: "This Reel predates the first run.", igMediaId }
-    }
     if (existing?.state === "blocked") {
       return { ok: false, error: existing.reason ?? "media_url_missing", detail: "Instagram did not provide a video file.", igMediaId }
     }
@@ -148,7 +145,13 @@ export default defineTool({
           igMediaId,
         }
       }
-      const shaped = shapeCopy(title, description ?? "", media.reel.permalink, igMediaId)
+      const shaped = shapeCopy(
+        title,
+        description ?? "",
+        media.reel.permalink,
+        igMediaId,
+        media.reel.productType === "REELS",
+      )
       if (!shaped.ok) {
         await deleteReel(kv, igMediaId)
         return { ok: false, error: shaped.error, detail: shaped.detail, igMediaId }

@@ -13,7 +13,7 @@ export type IgReel = {
 
 export type IgFailure = {
   ok: false
-  error: "instagram_http" | "download_failed" | "too_large" | "not_a_reel"
+  error: "instagram_http" | "download_failed" | "too_large" | "not_a_video" | "anchor_not_found" | "ambiguous_account"
   detail: string
 }
 
@@ -78,12 +78,6 @@ function parseMedia(value: unknown): IgMedia | undefined {
   }
 }
 
-export function isReel(media: IgMedia): boolean {
-  if (media.mediaType !== "VIDEO") return false
-  if (media.productType === null) return true
-  return media.productType === "REELS"
-}
-
 function toReel(media: IgMedia): IgReel {
   return {
     id: media.id,
@@ -96,22 +90,127 @@ function toReel(media: IgMedia): IgReel {
 }
 
 const FIELDS = "id,caption,media_type,media_product_type,media_url,permalink,timestamp"
+const ANCHOR_PAGES = 20
 
-export async function listRecentReels(config: IgConfig): Promise<{ ok: true; reels: IgReel[] } | IgFailure> {
-  const url = new URL(`https://${config.host}/${GRAPH_VERSION}/${config.userId}/media`)
-  url.searchParams.set("fields", FIELDS)
-  url.searchParams.set("limit", "25")
-  const response = await graphGet(url, config)
+export type AnchorWindow = {
+  ok: true
+  userId: string
+  anchorPermalink: string
+  videos: IgReel[]
+  skipped: { id: string; permalink: string; reason: string }[]
+}
+
+function matchesShortcode(permalink: string, shortcode: string): boolean {
+  return (
+    permalink.includes(`/p/${shortcode}`) ||
+    permalink.includes(`/reel/${shortcode}`) ||
+    permalink.includes(`/tv/${shortcode}`)
+  )
+}
+
+async function resolveIgUser(config: IgConfig): Promise<{ ok: true; config: IgConfig } | IgFailure> {
+  if (/^[0-9]{5,32}$/.test(config.userId)) return { ok: true, config }
+  const hosts: Array<IgConfig["host"]> =
+    config.host === "graph.instagram.com"
+      ? ["graph.instagram.com", "graph.facebook.com"]
+      : ["graph.facebook.com", "graph.instagram.com"]
+  let last: IgFailure = { ok: false, error: "instagram_http", detail: "Could not resolve the Instagram account." }
+  for (const host of hosts) {
+    const found = host === "graph.instagram.com" ? await instagramMe(config.accessToken) : await facebookPageAccount(config.accessToken)
+    if (found.ok) return { ok: true, config: { ...config, host, userId: found.userId } }
+    last = found
+    if (!found.detail.includes("Cannot parse")) return found
+  }
+  return last
+}
+
+async function instagramMe(accessToken: string): Promise<{ ok: true; userId: string } | IgFailure> {
+  const url = new URL(`https://graph.instagram.com/${GRAPH_VERSION}/me`)
+  url.searchParams.set("fields", "id")
+  const response = await graphGet(url, { userId: "", accessToken, host: "graph.instagram.com" })
+  if (!response.ok) return response
+  const id = (response.body as { id?: unknown }).id
+  if (typeof id !== "string" || !/^[0-9]{5,32}$/.test(id)) {
+    return { ok: false, error: "instagram_http", detail: "Instagram did not return an account id." }
+  }
+  return { ok: true, userId: id }
+}
+
+async function facebookPageAccount(accessToken: string): Promise<{ ok: true; userId: string } | IgFailure> {
+  const url = new URL(`https://graph.facebook.com/${GRAPH_VERSION}/me/accounts`)
+  url.searchParams.set("fields", "instagram_business_account{id}")
+  url.searchParams.set("limit", "50")
+  const response = await graphGet(url, { userId: "", accessToken, host: "graph.facebook.com" })
   if (!response.ok) return response
   const data = (response.body as { data?: unknown }).data
-  const reels: IgReel[] = []
+  const ids: string[] = []
   if (Array.isArray(data)) {
     for (const item of data) {
-      const media = parseMedia(item)
-      if (media && isReel(media)) reels.push(toReel(media))
+      if (!item || typeof item !== "object") continue
+      const account = (item as { instagram_business_account?: { id?: unknown } }).instagram_business_account
+      if (typeof account?.id === "string" && /^[0-9]{5,32}$/.test(account.id)) ids.push(account.id)
     }
   }
-  return { ok: true, reels }
+  const unique = [...new Set(ids)]
+  if (unique.length === 1) return { ok: true, userId: unique[0] }
+  if (unique.length === 0) {
+    return { ok: false, error: "instagram_http", detail: "No Instagram professional account is linked to the token's Facebook pages." }
+  }
+  return {
+    ok: false,
+    error: "ambiguous_account",
+    detail: "More than one Instagram account is linked. Set IG_USER_ID to the account that owns the post.",
+  }
+}
+
+export async function listFromAnchor(config: IgConfig, shortcode: string): Promise<AnchorWindow | IgFailure> {
+  const resolved = await resolveIgUser(config)
+  if (!resolved.ok) return resolved
+  const ig = resolved.config
+  const window: IgMedia[] = []
+  let after = ""
+  let found = false
+  for (let page = 0; page < ANCHOR_PAGES && !found; page += 1) {
+    const url = new URL(`https://${ig.host}/${GRAPH_VERSION}/${ig.userId}/media`)
+    url.searchParams.set("fields", FIELDS)
+    url.searchParams.set("limit", "25")
+    if (after) url.searchParams.set("after", after)
+    const response = await graphGet(url, ig)
+    if (!response.ok) return response
+    const body = response.body as { data?: unknown; paging?: { cursors?: { after?: unknown } } }
+    const data = Array.isArray(body.data) ? body.data : []
+    if (data.length === 0) break
+    for (const item of data) {
+      const media = parseMedia(item)
+      if (!media) continue
+      window.push(media)
+      if (matchesShortcode(media.permalink, shortcode)) {
+        found = true
+        break
+      }
+    }
+    const cursor = body.paging?.cursors?.after
+    after = typeof cursor === "string" ? cursor : ""
+    if (!after) break
+  }
+  if (!found) {
+    return {
+      ok: false,
+      error: "anchor_not_found",
+      detail: `No media with shortcode ${shortcode} in the newest ${ANCHOR_PAGES * 25} posts.`,
+    }
+  }
+  const skipped: AnchorWindow["skipped"] = []
+  const videos: IgReel[] = []
+  for (const media of [...window].reverse()) {
+    if (media.mediaType !== "VIDEO") {
+      skipped.push({ id: media.id, permalink: media.permalink, reason: "not_a_video" })
+      continue
+    }
+    videos.push(toReel(media))
+  }
+  const anchor = window.find((media) => matchesShortcode(media.permalink, shortcode))
+  return { ok: true, userId: ig.userId, anchorPermalink: anchor?.permalink ?? "", videos, skipped }
 }
 
 export async function getReel(config: IgConfig, id: string): Promise<{ ok: true; reel: IgReel } | IgFailure> {
@@ -120,8 +219,8 @@ export async function getReel(config: IgConfig, id: string): Promise<{ ok: true;
   const response = await graphGet(url, config)
   if (!response.ok) return response
   const media = parseMedia(response.body)
-  if (!media || !isReel(media)) {
-    return { ok: false, error: "not_a_reel", detail: "This media is not a Reel." }
+  if (!media || media.mediaType !== "VIDEO") {
+    return { ok: false, error: "not_a_video", detail: "This media is not a video." }
   }
   return { ok: true, reel: toReel(media) }
 }

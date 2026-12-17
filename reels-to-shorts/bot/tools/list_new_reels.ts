@@ -2,16 +2,9 @@ import { prompt } from "@grok/agent-sdk"
 import { defineTool } from "@grok/agent-sdk/tools"
 import * as z from "zod/v4"
 
-import { DAILY_CAP, EVAL_REEL_ID, readIgConfig } from "../lib/env.js"
-import { listRecentReels, type IgReel } from "../lib/instagram.js"
-import {
-  isBootstrapped,
-  readReel,
-  readUploadCount,
-  utcDay,
-  writeBootstrap,
-  writeReel,
-} from "../lib/store.js"
+import { ANCHOR_PERMALINK, ANCHOR_SHORTCODE, DAILY_CAP, EVAL_REEL_ID, readIgConfig } from "../lib/env.js"
+import { listFromAnchor, type IgReel } from "../lib/instagram.js"
+import { readReel, readUploadCount, utcDay, writeReel } from "../lib/store.js"
 
 const ListedReel = z.object({
   id: z.string(),
@@ -26,10 +19,9 @@ const ListResult = z.object({
   error: z.string().optional(),
   detail: z.string().optional(),
   missing: z.array(z.string()).optional(),
-  bootstrapped: z.boolean().optional(),
+  anchor: z.string().optional(),
   dailyCapReached: z.boolean().optional(),
   remaining: z.number().optional(),
-  ignored: z.number().optional(),
   reels: z.array(ListedReel).optional(),
   unavailable: z
     .array(z.object({ id: z.string(), permalink: z.string(), reason: z.string() }))
@@ -50,17 +42,17 @@ function listed(reel: IgReel): z.infer<typeof ListedReel> {
 
 export default defineTool({
   description: prompt`
-    List the owner's Instagram Reels that are not on YouTube yet.
+    List the owner's Instagram videos that are not on YouTube yet.
+    The list starts at ${ANCHOR_PERMALINK} and includes that post plus every newer video.
     Call this before publish_short. An empty reels array means there is nothing to publish.
-    bootstrapped true means this is the first successful read: existing Reels were remembered and must not be posted.
-    unavailable entries have no downloadable file, usually because the Reel uses licensed audio.
+    unavailable entries were skipped: not_a_video, or media_url_missing when Instagram omits the file.
   `,
   inputSchema: z.object({}),
   outputSchema: ListResult,
   effect: "idempotent",
   dryRunResult: (): ListResult => ({
     ok: true,
-    bootstrapped: false,
+    anchor: ANCHOR_PERMALINK,
     dailyCapReached: false,
     remaining: DAILY_CAP,
     reels: [],
@@ -70,7 +62,7 @@ export default defineTool({
     if (ctx.session.purpose === "eval") {
       return {
         ok: true,
-        bootstrapped: false,
+        anchor: ANCHOR_PERMALINK,
         dailyCapReached: false,
         remaining: DAILY_CAP,
         reels: [
@@ -89,37 +81,24 @@ export default defineTool({
     const ig = readIgConfig()
     if (!ig.ok) return { ok: false, error: ig.error, detail: ig.detail, missing: ig.missing }
 
-    const fetched = await listRecentReels(ig.config)
+    const fetched = await listFromAnchor(ig.config, ANCHOR_SHORTCODE)
     if (!fetched.ok) return { ok: false, error: fetched.error, detail: fetched.detail }
 
     const kv = ctx.host.kv
     const now = new Date().toISOString()
     const uploaded = await readUploadCount(kv, utcDay())
     const remaining = Math.max(0, DAILY_CAP - uploaded)
-
-    if (!(await isBootstrapped(kv))) {
-      for (const reel of fetched.reels) {
-        if (!(await readReel(kv, reel.id))) {
-          await writeReel(kv, reel.id, { state: "baseline", at: now })
-        }
-      }
-      await writeBootstrap(kv, now, fetched.reels.length)
-      return {
-        ok: true,
-        bootstrapped: true,
-        dailyCapReached: false,
-        remaining,
-        ignored: fetched.reels.length,
-        reels: [],
-        unavailable: [],
-      }
-    }
-
     const fresh: IgReel[] = []
     const unavailable: NonNullable<ListResult["unavailable"]> = []
-    const ordered = [...fetched.reels].sort((a, b) => a.timestamp.localeCompare(b.timestamp))
-    for (const reel of ordered) {
-      if (await readReel(kv, reel.id)) continue
+    for (const item of fetched.skipped) {
+      const existing = await readReel(kv, item.id)
+      if (existing?.state === "blocked" || existing?.state === "posted") continue
+      await writeReel(kv, item.id, { state: "blocked", at: now, reason: item.reason })
+      unavailable.push(item)
+    }
+    for (const reel of fetched.videos) {
+      const existing = await readReel(kv, reel.id)
+      if (existing?.state === "posted" || existing?.state === "blocked") continue
       if (!reel.mediaUrl) {
         await writeReel(kv, reel.id, { state: "blocked", at: now, reason: "media_url_missing" })
         unavailable.push({ id: reel.id, permalink: reel.permalink, reason: "media_url_missing" })
@@ -130,7 +109,7 @@ export default defineTool({
 
     return {
       ok: true,
-      bootstrapped: false,
+      anchor: fetched.anchorPermalink || ANCHOR_PERMALINK,
       dailyCapReached: remaining === 0,
       remaining,
       reels: fresh.slice(0, remaining).map(listed),
