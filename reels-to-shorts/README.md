@@ -1,6 +1,6 @@
 # reels-to-shorts
 
-Публикует ваши видео из Instagram на YouTube. Очередь начинается с https://www.instagram.com/p/DeG-HiyBBO1/ включительно, затем идут более новые видео. За запуск не больше 5. Уже залитые записаны в `data/posted.json`.
+Публикует ваши видео из Instagram на YouTube. Очередь начинается с https://www.instagram.com/p/DeG-HiyBBO1/ включительно, затем идут более новые видео. За запуск один ролик. Уже залитые записаны в `data/posted.json`.
 
 Cursor Automation из этого сеанса не создаётся. Её нужно сохранить в [Automations](https://cursor.com/automations/new):
 

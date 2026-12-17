@@ -1,4 +1,4 @@
-export const DAILY_CAP = 5
+export const DAILY_CAP = 1
 export const MAX_VIDEO_BYTES = 128 * 1024 * 1024
 export const GRAPH_VERSION = "v27.0"
 export const EVAL_REEL_ID = "ig_eval_reel_1"

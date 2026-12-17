@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url"
 const GRAPH_VERSION = "v27.0"
 const ANCHOR_SHORTCODE = "DeG-HiyBBO1"
 const ANCHOR_PERMALINK = "https://www.instagram.com/p/DeG-HiyBBO1/"
-const DAILY_CAP = 5
+const DAILY_CAP = 1
 const MAX_VIDEO_BYTES = 128 * 1024 * 1024
 const YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
