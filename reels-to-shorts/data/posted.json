@@ -1,5 +1,22 @@
 {
   "anchor": "https://www.instagram.com/p/DeG-HiyBBO1/",
-  "posted": {},
-  "skipped": {}
+  "posted": {
+    "17924442105200617": {
+      "youtubeVideoId": "UicZMK2nSJw",
+      "at": "2026-12-17T15:14:09.229Z"
+    }
+  },
+  "skipped": {
+    "18172770751454817": {
+      "reason": "not_a_video",
+      "at": "2026-12-17T15:14:05.854Z"
+    },
+    "18199978153384084": {
+      "reason": "not_a_video",
+      "at": "2026-12-17T15:14:05.854Z"
+    }
+  },
+  "uploads": {
+    "2026-12-17": 1
+  }
 }
