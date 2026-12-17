@@ -4,7 +4,7 @@
 
 Cursor Automation из этого сеанса не создаётся. Её нужно сохранить в [Automations](https://cursor.com/automations/new):
 
-- Триггер: по расписанию, cron `0 1 * * *` (09:00 по Макасару).
+- Триггер: по расписанию, cron `0 11 * * *` (19:00 по Макасару).
 - Репозиторий: `ArthurCher/MDS`.
 - Секреты окружения уже должны называться `IG_ACCESS_TOKEN` и `YOUTUBE_OAUTH_TOKEN_JSON`.
 - Промпт:
