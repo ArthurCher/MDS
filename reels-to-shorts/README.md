@@ -38,7 +38,7 @@ YouTube, только ваш канал. Секрет `YOUTUBE_OAUTH_TOKEN_JSON`
 YOUTUBE_CLIENT_ID="..." YOUTUBE_CLIENT_SECRET="..." node scripts/youtube-oauth.mjs
 ```
 
-Скопируйте напечатанный `YOUTUBE_REFRESH_TOKEN` в секрет. В чат его не отправляйте.
+В браузере войдите как `artur.cheremisin@gmail.com`. Скрипт напечатает JSON. Его целиком положите в секрет `YOUTUBE_OAUTH_TOKEN_JSON`. В чат не отправляйте. `GOOGLE_OAUTH_TOKEN_JSON` не заменяйте.
 
 ## Ограничения
 

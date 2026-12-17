@@ -20,9 +20,10 @@ auth.searchParams.set("response_type", "code")
 auth.searchParams.set("scope", "https://www.googleapis.com/auth/youtube.upload")
 auth.searchParams.set("access_type", "offline")
 auth.searchParams.set("prompt", "consent")
+auth.searchParams.set("login_hint", process.env.YOUTUBE_LOGIN_HINT?.trim() || "artur.cheremisin@gmail.com")
 auth.searchParams.set("state", state)
 
-console.log("Open this URL, sign in as the YouTube channel, and allow upload:")
+console.log("Open this URL, sign in as artur.cheremisin@gmail.com, and allow upload:")
 console.log(auth.toString())
 
 const server = createServer((req, res) => {
@@ -48,8 +49,14 @@ const server = createServer((req, res) => {
     .then((refreshToken) => {
       res.writeHead(200, { "content-type": "text/plain; charset=utf-8" })
       res.end("Refresh token printed in the terminal. You can close this tab.")
-      console.log("Save this as YOUTUBE_REFRESH_TOKEN. It is shown only here:")
-      console.log(refreshToken)
+      console.log("Save this entire JSON as the secret YOUTUBE_OAUTH_TOKEN_JSON. Do not send it in chat:")
+      console.log(JSON.stringify({
+        client_id: clientId,
+        client_secret: clientSecret,
+        refresh_token: refreshToken,
+        scopes: ["https://www.googleapis.com/auth/youtube.upload"],
+        token_uri: "https://oauth2.googleapis.com/token",
+      }))
       server.close()
     })
     .catch((error) => {
