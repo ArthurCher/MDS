@@ -1,0 +1,11 @@
+node_modules
+out
+public/fonts/*.ttf
+public/fonts/*.otf
+public/fonts/*.woff
+public/fonts/*.woff2
+!public/fonts/.gitkeep
+public/maps/tiles
+public/maps/earth.png
+public/maps/manifest.json
+!public/maps/.gitkeep

@@ -1,0 +1,27 @@
+{
+  "name": "china-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "China travel reels kit: Remotion, fonts, trim, covers, infographics, transitions",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:info": "remotion render InfographicReel out/infographic-reel.mp4",
+    "render:transitions": "remotion render TransitionsReel out/transitions-reel.mp4",
+    "render:map": "remotion render MapFindReel out/map-find-reel.mp4",
+    "fonts": "python3 scripts/download_fonts.py",
+    "setup": "bash scripts/setup.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/transitions": "4.0.551",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}
