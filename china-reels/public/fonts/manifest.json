@@ -1,0 +1,470 @@
+{
+  "families": {
+    "Inter": [
+      "Inter-Italic-opsz,wght.ttf",
+      "Inter-opsz,wght.ttf"
+    ],
+    "Manrope": [
+      "Manrope-wght.ttf"
+    ],
+    "Montserrat": [
+      "Montserrat-Italic-wght.ttf",
+      "Montserrat-wght.ttf"
+    ],
+    "Oswald": [
+      "Oswald-wght.ttf"
+    ],
+    "Unbounded": [
+      "Unbounded-wght.ttf"
+    ],
+    "Caveat": [
+      "Caveat-wght.ttf"
+    ],
+    "Playfair Display": [
+      "PlayfairDisplay-Italic-wght.ttf",
+      "PlayfairDisplay-wght.ttf"
+    ],
+    "Rubik": [
+      "Rubik-Italic-wght.ttf",
+      "Rubik-wght.ttf"
+    ],
+    "Nunito": [
+      "Nunito-Italic-wght.ttf",
+      "Nunito-wght.ttf"
+    ],
+    "Nunito Sans": [
+      "NunitoSans-Italic-YTLC,opsz,wdth,wght.ttf",
+      "NunitoSans-YTLC,opsz,wdth,wght.ttf"
+    ],
+    "Raleway": [
+      "Raleway-Italic-wght.ttf",
+      "Raleway-wght.ttf"
+    ],
+    "PT Sans": [
+      "PT_Sans-Web-Bold.ttf",
+      "PT_Sans-Web-BoldItalic.ttf",
+      "PT_Sans-Web-Italic.ttf",
+      "PT_Sans-Web-Regular.ttf"
+    ],
+    "PT Serif": [
+      "PT_Serif-Web-Bold.ttf",
+      "PT_Serif-Web-BoldItalic.ttf",
+      "PT_Serif-Web-Italic.ttf",
+      "PT_Serif-Web-Regular.ttf"
+    ],
+    "PT Mono": [
+      "PTM55FT.ttf"
+    ],
+    "Roboto": [
+      "Roboto-Italic-wdth,wght.ttf",
+      "Roboto-wdth,wght.ttf"
+    ],
+    "Roboto Condensed": [
+      "RobotoCondensed-Italic-wght.ttf",
+      "RobotoCondensed-wght.ttf"
+    ],
+    "Roboto Flex": [
+      "RobotoFlex-GRAD,opsz,slnt,wdth,wght.ttf"
+    ],
+    "Open Sans": [
+      "OpenSans-Italic-wdth,wght.ttf",
+      "OpenSans-wdth,wght.ttf"
+    ],
+    "Source Sans 3": [
+      "SourceSans3-Italic-wght.ttf",
+      "SourceSans3-wght.ttf"
+    ],
+    "Source Serif 4": [
+      "SourceSerif4-Italic-opsz,wght.ttf",
+      "SourceSerif4-opsz,wght.ttf"
+    ],
+    "IBM Plex Sans": [
+      "IBMPlexSans-Italic-wdth,wght.ttf",
+      "IBMPlexSans-wdth,wght.ttf"
+    ],
+    "IBM Plex Serif": [
+      "IBMPlexSerif-Bold.ttf",
+      "IBMPlexSerif-BoldItalic.ttf",
+      "IBMPlexSerif-ExtraLight.ttf",
+      "IBMPlexSerif-ExtraLightItalic.ttf",
+      "IBMPlexSerif-Italic.ttf",
+      "IBMPlexSerif-Light.ttf",
+      "IBMPlexSerif-LightItalic.ttf",
+      "IBMPlexSerif-Medium.ttf",
+      "IBMPlexSerif-MediumItalic.ttf",
+      "IBMPlexSerif-Regular.ttf",
+      "IBMPlexSerif-SemiBold.ttf",
+      "IBMPlexSerif-SemiBoldItalic.ttf",
+      "IBMPlexSerif-Thin.ttf",
+      "IBMPlexSerif-ThinItalic.ttf"
+    ],
+    "IBM Plex Mono": [
+      "IBMPlexMono-Bold.ttf",
+      "IBMPlexMono-BoldItalic.ttf",
+      "IBMPlexMono-ExtraLight.ttf",
+      "IBMPlexMono-ExtraLightItalic.ttf",
+      "IBMPlexMono-Italic.ttf",
+      "IBMPlexMono-Light.ttf",
+      "IBMPlexMono-LightItalic.ttf",
+      "IBMPlexMono-Medium.ttf",
+      "IBMPlexMono-MediumItalic.ttf",
+      "IBMPlexMono-Regular.ttf",
+      "IBMPlexMono-SemiBold.ttf",
+      "IBMPlexMono-SemiBoldItalic.ttf",
+      "IBMPlexMono-Thin.ttf",
+      "IBMPlexMono-ThinItalic.ttf"
+    ],
+    "Golos Text": [
+      "GolosText-wght.ttf"
+    ],
+    "Onest": [
+      "Onest-wght.ttf"
+    ],
+    "Geologica": [
+      "Geologica-CRSV,SHRP,slnt,wght.ttf"
+    ],
+    "Commissioner": [
+      "Commissioner-FLAR,VOLM,slnt,wght.ttf"
+    ],
+    "Jost": [
+      "Jost-Italic-wght.ttf",
+      "Jost-wght.ttf"
+    ],
+    "Outfit": [
+      "Outfit-wght.ttf"
+    ],
+    "Figtree": [
+      "Figtree-Italic-wght.ttf",
+      "Figtree-wght.ttf"
+    ],
+    "Plus Jakarta Sans": [
+      "PlusJakartaSans-Italic-wght.ttf",
+      "PlusJakartaSans-wght.ttf"
+    ],
+    "DM Sans": [
+      "DMSans-Italic-opsz,wght.ttf",
+      "DMSans-opsz,wght.ttf"
+    ],
+    "DM Serif Display": [
+      "DMSerifDisplay-Italic.ttf",
+      "DMSerifDisplay-Regular.ttf"
+    ],
+    "Literata": [
+      "Literata-Italic-opsz,wght.ttf",
+      "Literata-opsz,wght.ttf"
+    ],
+    "Merriweather": [
+      "Merriweather-Italic-opsz,wdth,wght.ttf",
+      "Merriweather-opsz,wdth,wght.ttf"
+    ],
+    "Lora": [
+      "Lora-Italic-wght.ttf",
+      "Lora-wght.ttf"
+    ],
+    "Cormorant Garamond": [
+      "CormorantGaramond-Italic-wght.ttf",
+      "CormorantGaramond-wght.ttf"
+    ],
+    "Oranienbaum": [
+      "Oranienbaum-Regular.ttf"
+    ],
+    "Prata": [
+      "Prata-Regular.ttf"
+    ],
+    "Yeseva One": [
+      "YesevaOne-Regular.ttf"
+    ],
+    "Marck Script": [
+      "MarckScript-Regular.ttf"
+    ],
+    "Bad Script": [
+      "BadScript-Regular.ttf"
+    ],
+    "Neucha": [
+      "Neucha.ttf"
+    ],
+    "Pangolin": [
+      "Pangolin-Regular.ttf"
+    ],
+    "Kelly Slab": [
+      "KellySlab-Regular.ttf"
+    ],
+    "Russo One": [
+      "RussoOne-Regular.ttf"
+    ],
+    "Tektur": [
+      "Tektur-wdth,wght.ttf"
+    ],
+    "Sofia Sans": [
+      "SofiaSans-Italic-wght.ttf",
+      "SofiaSans-wght.ttf"
+    ],
+    "Sofia Sans Condensed": [
+      "SofiaSansCondensed-Italic-wght.ttf",
+      "SofiaSansCondensed-wght.ttf"
+    ],
+    "Alumni Sans": [
+      "AlumniSans-Italic-wght.ttf",
+      "AlumniSans-wght.ttf"
+    ],
+    "Fira Sans": [
+      "FiraSans-Black.ttf",
+      "FiraSans-BlackItalic.ttf",
+      "FiraSans-Bold.ttf",
+      "FiraSans-BoldItalic.ttf",
+      "FiraSans-ExtraBold.ttf",
+      "FiraSans-ExtraBoldItalic.ttf",
+      "FiraSans-ExtraLight.ttf",
+      "FiraSans-ExtraLightItalic.ttf",
+      "FiraSans-Italic.ttf",
+      "FiraSans-Light.ttf",
+      "FiraSans-LightItalic.ttf",
+      "FiraSans-Medium.ttf",
+      "FiraSans-MediumItalic.ttf",
+      "FiraSans-Regular.ttf",
+      "FiraSans-SemiBold.ttf",
+      "FiraSans-SemiBoldItalic.ttf",
+      "FiraSans-Thin.ttf",
+      "FiraSans-ThinItalic.ttf"
+    ],
+    "Fira Sans Condensed": [
+      "FiraSansCondensed-Black.ttf",
+      "FiraSansCondensed-BlackItalic.ttf",
+      "FiraSansCondensed-Bold.ttf",
+      "FiraSansCondensed-BoldItalic.ttf",
+      "FiraSansCondensed-ExtraBold.ttf",
+      "FiraSansCondensed-ExtraBoldItalic.ttf",
+      "FiraSansCondensed-ExtraLight.ttf",
+      "FiraSansCondensed-ExtraLightItalic.ttf",
+      "FiraSansCondensed-Italic.ttf",
+      "FiraSansCondensed-Light.ttf",
+      "FiraSansCondensed-LightItalic.ttf",
+      "FiraSansCondensed-Medium.ttf",
+      "FiraSansCondensed-MediumItalic.ttf",
+      "FiraSansCondensed-Regular.ttf",
+      "FiraSansCondensed-SemiBold.ttf",
+      "FiraSansCondensed-SemiBoldItalic.ttf",
+      "FiraSansCondensed-Thin.ttf",
+      "FiraSansCondensed-ThinItalic.ttf"
+    ],
+    "Ubuntu": [
+      "Ubuntu-Bold.ttf",
+      "Ubuntu-BoldItalic.ttf",
+      "Ubuntu-Italic.ttf",
+      "Ubuntu-Light.ttf",
+      "Ubuntu-LightItalic.ttf",
+      "Ubuntu-Medium.ttf",
+      "Ubuntu-MediumItalic.ttf",
+      "Ubuntu-Regular.ttf"
+    ],
+    "Noto Sans": [
+      "NotoSans-Italic-wdth,wght.ttf",
+      "NotoSans-wdth,wght.ttf"
+    ],
+    "Noto Serif": [
+      "NotoSerif-Italic-wdth,wght.ttf",
+      "NotoSerif-wdth,wght.ttf"
+    ],
+    "Comfortaa": [
+      "Comfortaa-wght.ttf"
+    ],
+    "Philosopher": [
+      "Philosopher-Bold.ttf",
+      "Philosopher-BoldItalic.ttf",
+      "Philosopher-Italic.ttf",
+      "Philosopher-Regular.ttf"
+    ],
+    "Forum": [
+      "Forum-Regular.ttf"
+    ],
+    "Tenor Sans": [
+      "TenorSans-Regular.ttf"
+    ],
+    "Poiret One": [
+      "PoiretOne-Regular.ttf"
+    ],
+    "Marmelad": [
+      "Marmelad-Regular.ttf"
+    ],
+    "Alegreya": [
+      "Alegreya-Italic-wght.ttf",
+      "Alegreya-wght.ttf"
+    ],
+    "Alegreya Sans": [
+      "AlegreyaSans-Black.ttf",
+      "AlegreyaSans-BlackItalic.ttf",
+      "AlegreyaSans-Bold.ttf",
+      "AlegreyaSans-BoldItalic.ttf",
+      "AlegreyaSans-ExtraBold.ttf",
+      "AlegreyaSans-ExtraBoldItalic.ttf",
+      "AlegreyaSans-Italic.ttf",
+      "AlegreyaSans-Light.ttf",
+      "AlegreyaSans-LightItalic.ttf",
+      "AlegreyaSans-Medium.ttf",
+      "AlegreyaSans-MediumItalic.ttf",
+      "AlegreyaSans-Regular.ttf",
+      "AlegreyaSans-Thin.ttf",
+      "AlegreyaSans-ThinItalic.ttf"
+    ],
+    "Cuprum": [
+      "Cuprum-Italic-wght.ttf",
+      "Cuprum-wght.ttf"
+    ],
+    "Didact Gothic": [
+      "DidactGothic-Regular.ttf"
+    ],
+    "Jura": [
+      "Jura-wght.ttf"
+    ],
+    "Kurale": [
+      "Kurale-Regular.ttf"
+    ],
+    "Prosto One": [
+      "ProstoOne-Regular.ttf"
+    ],
+    "Ysabeau": [
+      "Ysabeau-Italic-wght.ttf",
+      "Ysabeau-wght.ttf"
+    ],
+    "Wix Madefor Display": [
+      "WixMadeforDisplay-wght.ttf"
+    ],
+    "Wix Madefor Text": [
+      "WixMadeforText-Bold.ttf",
+      "WixMadeforText-BoldItalic.ttf",
+      "WixMadeforText-ExtraBold.ttf",
+      "WixMadeforText-ExtraBoldItalic.ttf",
+      "WixMadeforText-Italic.ttf",
+      "WixMadeforText-Italic-wght.ttf",
+      "WixMadeforText-Medium.ttf",
+      "WixMadeforText-MediumItalic.ttf",
+      "WixMadeforText-Regular.ttf",
+      "WixMadeforText-SemiBold.ttf",
+      "WixMadeforText-SemiBoldItalic.ttf",
+      "WixMadeforText-wght.ttf"
+    ],
+    "Spectral": [
+      "Spectral-Bold.ttf",
+      "Spectral-BoldItalic.ttf",
+      "Spectral-ExtraBold.ttf",
+      "Spectral-ExtraBoldItalic.ttf",
+      "Spectral-ExtraLight.ttf",
+      "Spectral-ExtraLightItalic.ttf",
+      "Spectral-Italic.ttf",
+      "Spectral-Light.ttf",
+      "Spectral-LightItalic.ttf",
+      "Spectral-Medium.ttf",
+      "Spectral-MediumItalic.ttf",
+      "Spectral-Regular.ttf",
+      "Spectral-SemiBold.ttf",
+      "Spectral-SemiBoldItalic.ttf"
+    ],
+    "Cormorant": [
+      "Cormorant-Italic-wght.ttf",
+      "Cormorant-wght.ttf"
+    ],
+    "Old Standard TT": [
+      "OldStandard-Bold.ttf",
+      "OldStandard-Italic.ttf",
+      "OldStandard-Regular.ttf"
+    ],
+    "Alice": [
+      "Alice-Regular.ttf"
+    ],
+    "Podkova": [
+      "Podkova-wght.ttf"
+    ],
+    "Rubik Mono One": [
+      "RubikMonoOne-Regular.ttf"
+    ],
+    "Press Start 2P": [
+      "PressStart2P-Regular.ttf"
+    ],
+    "Handjet": [
+      "Handjet-ELGR,ELSH,wght.ttf"
+    ],
+    "Shantell Sans": [
+      "ShantellSans-Italic-BNCE,INFM,SPAC,wght.ttf",
+      "ShantellSans-BNCE,INFM,SPAC,wght.ttf"
+    ],
+    "Roboto Slab": [
+      "RobotoSlab-wght.ttf"
+    ],
+    "Noto Sans Display": [
+      "NotoSansDisplay-Italic-wdth,wght.ttf",
+      "NotoSansDisplay-wdth,wght.ttf"
+    ],
+    "Cormorant Infant": [
+      "CormorantInfant-Italic-wght.ttf",
+      "CormorantInfant-wght.ttf"
+    ],
+    "Sofia Sans Extra Condensed": [
+      "SofiaSansExtraCondensed-Italic-wght.ttf",
+      "SofiaSansExtraCondensed-wght.ttf"
+    ],
+    "Advent Pro": [
+      "AdventPro-Italic-wdth,wght.ttf",
+      "AdventPro-wdth,wght.ttf"
+    ],
+    "Anonymous Pro": [
+      "AnonymousPro-Bold.ttf",
+      "AnonymousPro-BoldItalic.ttf",
+      "AnonymousPro-Italic.ttf",
+      "AnonymousPro-Regular.ttf"
+    ],
+    "Bellota": [
+      "Bellota-Bold.ttf",
+      "Bellota-BoldItalic.ttf",
+      "Bellota-Italic.ttf",
+      "Bellota-Light.ttf",
+      "Bellota-LightItalic.ttf",
+      "Bellota-Regular.ttf"
+    ],
+    "Bellota Text": [
+      "BellotaText-Bold.ttf",
+      "BellotaText-BoldItalic.ttf",
+      "BellotaText-Italic.ttf",
+      "BellotaText-Light.ttf",
+      "BellotaText-LightItalic.ttf",
+      "BellotaText-Regular.ttf"
+    ],
+    "EB Garamond": [
+      "EBGaramond-Italic-wght.ttf",
+      "EBGaramond-wght.ttf"
+    ],
+    "Gabriela": [
+      "Gabriela-Regular.ttf"
+    ],
+    "Istok Web": [
+      "IstokWeb-Bold.ttf",
+      "IstokWeb-BoldItalic.ttf",
+      "IstokWeb-Italic.ttf",
+      "IstokWeb-Regular.ttf"
+    ],
+    "Ledger": [
+      "Ledger-Regular.ttf"
+    ],
+    "Lobster": [
+      "Lobster-Regular.ttf"
+    ],
+    "Pacifico": [
+      "Pacifico-Regular.ttf"
+    ],
+    "Seymour One": [
+      "SeymourOne-Regular.ttf"
+    ],
+    "Stalinist One": [
+      "StalinistOne-Regular.ttf"
+    ],
+    "Underdog": [
+      "Underdog-Regular.ttf"
+    ],
+    "Viaoda Libre": [
+      "ViaodaLibre-Regular.ttf"
+    ],
+    "Yanone Kaffeesatz": [
+      "YanoneKaffeesatz-wght.ttf"
+    ]
+  },
+  "failed": []
+}
